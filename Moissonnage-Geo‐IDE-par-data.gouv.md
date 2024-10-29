@@ -1,4 +1,4 @@
-## Prise en main de votre organisation sur www.data.gouv.fr
+# Prise en main de votre organisation sur www.data.gouv.fr
 
 En fonction de l'existence de votre compte et de celui de votre organisation, vous pouvez avoir à effectuer les démarches suivantes.
 
@@ -7,7 +7,7 @@ En fonction de l'existence de votre compte et de celui de votre organisation, vo
 > 
 > Dans l'immédiat, cela vous permettra de consulter la configuration du moissonneur que nous avons mis en place pour vous sur cette plateforme. Cela vous permettra également à l'avenir de gérer votre organisation et si besoin d'expérimenter sur cette plateforme mise à disposition par data.gouv pour les tests.
 
-### Si vous n'avez pas de compte personnel
+## Si vous n'avez pas de compte personnel
 
 Créez votre compte via le bouton "S'enregistrer" sur la page d'accueil.
 
@@ -15,7 +15,7 @@ Créez votre compte via le bouton "S'enregistrer" sur la page d'accueil.
 <img src="https://github.com/user-attachments/assets/568e2fd0-0657-477b-b1c3-5b95d957260d" width="600"/>
 </td></tr></table>
 
-### Si votre organisation n'existe pas
+## Si votre organisation n'existe pas
 
 Créez le compte de votre organisation en cliquant sur le bouton "Administration" depuis la page d'accueil, puis via le bouton "+" pour ajouter "Une organisation".
 
@@ -29,7 +29,7 @@ Une fois votre nouvelle organisation validée, vous serez alors directement admi
 <img src="https://github.com/user-attachments/assets/73af2364-6d5a-4812-b48f-c5c4cc99075b" width="600"/>
 </td></tr></table>
 
-### Si votre organisation existe déjà
+## Si votre organisation existe déjà
 
 Demandez votre rattachement depuis la page de l'organisation que vous souhaitez rejoindre, en allant sur l'onglet "Informations", puis en cliquant "Demander à rejoindre l'organisation en tant que producteur".
 
@@ -42,7 +42,7 @@ Une fois que vous avez rejoint l'organisation, vous pouvez demander à devenir a
 Sur **demo**.data.gouv.fr, vous pouvez également [contacter l'équipe Écosphères](mailto:ecospheres@developpement-durable.gouv.fr) qui se chargera de la manipulation.
 
 
-## Configuration du moissonneur sur www.data.gouv.fr
+# Configuration du moissonneur sur www.data.gouv.fr
 
 > [!NOTE]
 > Hormis pour le nom du moissonneur, vous pouvez vous baser sur la configuration de votre moissonneur sur **demo**.data.gouv.fr pour configurer celui sur **www**.data.gouv.fr.
