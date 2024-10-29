@@ -1,19 +1,27 @@
+# Introduction
+
+Ce document détaille pas-à-pas les démarches requises pour mettre en place le moissonnage d'un catalogue Géo-IDE par data.gouv.fr.
+
+Pour plus d'informations, vous pouvez consulter les [guides data.gouv.fr](https://guides.data.gouv.fr/guide-data.gouv.fr).
+En cas de problème, n'hésitez pas à [contacter l'équipe Écosphères](mailto:ecospheres@developpement-durable.gouv.fr).
+
 > [!IMPORTANT]
 > Il existe deux plateformes data.gouv.fr : la production **www**.data.gouv.fr et l'environnement de test **demo**.data.gouv.fr.
 
 
 # Prise en main de votre organisation
 
-En fonction de l'existence de votre compte et de celui de votre organisation, vous pouvez avoir à effectuer les démarches suivantes.
-
 > [!NOTE]
 > Nous vous conseillons de prendre également en main votre organisation sur **demo**.data.gouv.fr.
 > 
-> Dans l'immédiat, cela vous permettra de consulter la configuration du moissonneur que nous avons mis en place pour vous sur cette plateforme. Cela vous permettra également si besoin d'expérimenter sans risque sur cette plateforme avant d'effectuer des modifications sur la plateforme de production.
+> Dans l'immédiat, cela vous permettra de consulter la configuration du moissonneur que nous avons mis en place pour vous sur cette plateforme.
+> Cela vous permettra également si besoin d'expérimenter sans risque sur cette plateforme avant d'effectuer des modifications sur la plateforme de production.
+
+En fonction de l'existence de votre compte et de celui de votre organisation, vous pouvez avoir à effectuer les démarches suivantes.
 
 ## Si vous n'avez pas de compte utilisateur individuel
 
-Un compte individuel est nécessaire pour être rattaché à une organisation existante ou en créer une.
+Un compte individuel est nécessaire pour être rattaché à une organisation existante ou en créer une nouvelle.
 
 Créez votre compte via le bouton "S'enregistrer" sur la page d'accueil.
 
@@ -24,7 +32,7 @@ Créez votre compte via le bouton "S'enregistrer" sur la page d'accueil.
 ## Si votre organisation n'existe pas
 
 > [!IMPORTANT]
-> Assurez-vous bien d'avoir vérifié que votre organisation n'existe pas déjà, en utilisant la recherche data.gouv.fr : 
+> Assurez-vous d'avoir bien vérifié que votre organisation n'existe pas déjà, en utilisant la recherche data.gouv.fr : 
 > <table><tr><td>
 > <img src="https://github.com/user-attachments/assets/69d9a58b-4704-4e47-b122-dc4b4992e376" width="400"/>
 > </td></tr></table>
@@ -50,9 +58,12 @@ Demandez votre rattachement depuis la page de l'organisation que vous souhaitez 
 <img src="https://github.com/user-attachments/assets/790209c7-6503-4118-9ca0-1a1dba2fc3b6" width="600"/>
 </td></tr></table>
 
-Une fois que vous avez rejoint l'organisation, vous pouvez demander à devenir administrateur de l'organisation. Pour cela il faut [contacter l'équipe data.gouv via leur page de support](https://support.data.gouv.fr/).
+La demande de rattachement sera transmise à l'équipe data.gouv pour validation.
 
-Sur **demo**.data.gouv.fr, vous pouvez également [contacter l'équipe Écosphères](mailto:ecospheres@developpement-durable.gouv.fr) qui se chargera de la manipulation.
+Une fois que vous avez rejoint l'organisation, vous pouvez demander à devenir administrateur de l'organisation.
+Pour cela il faut [contacter l'équipe data.gouv via leur page de support](https://support.data.gouv.fr/).
+
+Sur **demo**.data.gouv.fr, une fois que vous avez fait la demande de rattachement, vous pouvez également [contacter l'équipe Écosphères](mailto:ecospheres@developpement-durable.gouv.fr) qui se chargera directement de la validation et de l'attribution des droits d'administrateur.
 
 
 # Configuration du moissonneur
