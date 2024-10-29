@@ -11,7 +11,9 @@ En fonction de l'existence de votre compte et de celui de votre organisation, vo
 > 
 > Dans l'immédiat, cela vous permettra de consulter la configuration du moissonneur que nous avons mis en place pour vous sur cette plateforme. Cela vous permettra également si besoin d'expérimenter sans risque sur cette plateforme avant d'effectuer des modifications sur la plateforme de production.
 
-## Si vous n'avez pas de compte personnel
+## Si vous n'avez pas de compte utilisateur individuel
+
+Un compte individuel est nécessaire pour être rattaché à une organisation existante ou en créer une.
 
 Créez votre compte via le bouton "S'enregistrer" sur la page d'accueil.
 
@@ -20,6 +22,13 @@ Créez votre compte via le bouton "S'enregistrer" sur la page d'accueil.
 </td></tr></table>
 
 ## Si votre organisation n'existe pas
+
+> [!IMPORTANT]
+> Assurez-vous bien d'avoir vérifié que votre organisation n'existe pas déjà, en utilisant la recherche data.gouv.fr : 
+> <table><tr><td>
+> <img src="https://github.com/user-attachments/assets/69d9a58b-4704-4e47-b122-dc4b4992e376" width="400"/>
+> </td></tr></table>
+
 
 Créez le compte de votre organisation en cliquant sur le bouton "Administration" depuis la page d'accueil, puis via le bouton "+" pour ajouter "Une organisation".
 
