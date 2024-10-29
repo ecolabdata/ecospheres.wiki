@@ -61,7 +61,7 @@ Demandez votre rattachement depuis la page de l'organisation que vous souhaitez 
 La demande de rattachement sera transmise aux administrateurs de l'organisation pour validation.
 Si l'organisation que vous souhaitez rejoindre n'a pas d'administrateur actif, veuillez [contacter l'équipe data.gouv via leur page de support](https://support.data.gouv.fr/) pour qu'ils se chargent de la validation.
 
-Une fois que vous avez rejoint l'organisation, vous pouvez demander à devenir administrateur de l'organisation, soit auprès de l'un des administrateurs en fonction, soit auprès de l'équipe data.gouv.
+Une fois que vous avez rejoint l'organisation, vous pouvez demander à devenir administrateur, soit auprès de l'un des administrateurs de l'organisation, soit auprès de l'équipe data.gouv si l'organisation n'a pas d'administrateur actif.
 
 Sur **demo**.data.gouv.fr, une fois que vous avez fait la demande de rattachement, vous pouvez également [contacter l'équipe Écosphères](mailto:ecospheres@developpement-durable.gouv.fr) qui se chargera directement de la validation et de l'attribution des droits d'administrateur.
 
