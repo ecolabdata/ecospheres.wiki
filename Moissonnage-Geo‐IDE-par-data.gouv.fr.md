@@ -1,11 +1,15 @@
-# Prise en main de votre organisation sur www.data.gouv.fr
+> [!IMPORTANT]
+> Il existe deux plateformes data.gouv.fr : la production **www**.data.gouv.fr et l'environnement de test **demo**.data.gouv.fr.
+
+
+# Prise en main de votre organisation
 
 En fonction de l'existence de votre compte et de celui de votre organisation, vous pouvez avoir à effectuer les démarches suivantes.
 
 > [!NOTE]
-> Si cela n'est pas déjà le cas, nous vous conseillons de prendre également en main votre organisation sur **demo**.data.gouv.fr.
+> Nous vous conseillons de prendre également en main votre organisation sur **demo**.data.gouv.fr.
 > 
-> Dans l'immédiat, cela vous permettra de consulter la configuration du moissonneur que nous avons mis en place pour vous sur cette plateforme. Cela vous permettra également à l'avenir de gérer votre organisation et si besoin d'expérimenter sur cette plateforme mise à disposition par data.gouv pour les tests.
+> Dans l'immédiat, cela vous permettra de consulter la configuration du moissonneur que nous avons mis en place pour vous sur cette plateforme. Cela vous permettra également si besoin d'expérimenter sans risque sur cette plateforme avant d'effectuer des modifications sur la plateforme de production.
 
 ## Si vous n'avez pas de compte personnel
 
@@ -42,7 +46,7 @@ Une fois que vous avez rejoint l'organisation, vous pouvez demander à devenir a
 Sur **demo**.data.gouv.fr, vous pouvez également [contacter l'équipe Écosphères](mailto:ecospheres@developpement-durable.gouv.fr) qui se chargera de la manipulation.
 
 
-# Configuration du moissonneur sur www.data.gouv.fr
+# Configuration du moissonneur
 
 > [!NOTE]
 > Hormis pour le nom du moissonneur, vous pouvez vous baser sur la configuration de votre moissonneur sur **demo**.data.gouv.fr pour configurer celui sur **www**.data.gouv.fr.
@@ -59,12 +63,11 @@ Accédez à la page d'administration de votre organisation, puis créez un nouve
 
 Les informations à saisir sont les suivantes : 
 
-* _Nom_ : Nom du moissonneur.
-  * Par exemple : "Géo-IDE DDT 95".
-  * De préférence au format "Géo-IDE \<acronyme organisation>".
+* _Nom_ : Nom du moissonneur, de préférence au format "Géo-IDE \<acronyme organisation>".
+  * Par exemple : `Géo-IDE DDT 95`.
 * _Description_ : Description optionnelle de votre moissonneur, au format libre.
 * _URL_ : URL de votre point de moissonnage.
-  * Par exemple : [https://ogc.geo-ide.developpement-durable.gouv.fr/csw/csw-ddt95](https://ogc.geo-ide.developpement-durable.gouv.fr/csw/csw-ddt95)
+  * Par exemple : `https://ogc.geo-ide.developpement-durable.gouv.fr/csw/csw-ddt95`.
   * Vous pouvez retrouver votre URL dans la liste suivante : [https://grist.numerique.gouv.fr/o/ecospheres/j82pNr1yf51g/Endpoints/p/4](https://grist.numerique.gouv.fr/o/ecospheres/j82pNr1yf51g/Endpoints/p/4)
 * _Implémentation_ : `csw-iso-19139`.
 * _Variables de configuration supplémentaires_ : 
