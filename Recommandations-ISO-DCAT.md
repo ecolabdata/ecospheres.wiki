@@ -1,4 +1,7 @@
-# Adaptation des métadonnées ISO 19139 pour faciliter la transformation en DCAT.
+Adaptation des métadonnées ISO 19139 pour faciliter la transformation en DCAT.
+
+
+# Introduction
 
 Le présent document vise à établir une liste de préconisations sur la structuration des fiches de métadonnées ISO 19139 permettant d'assurer que leur transformation en DCAT par le [XSLT GeoDCAT-AP v2.0](https://github.com/SEMICeu/GeoDCAT-AP) préserve les métadonnées essentielles pour [data.gouv.fr](https://www.data.gouv.fr/fr/).
 
