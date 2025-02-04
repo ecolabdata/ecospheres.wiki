@@ -383,3 +383,207 @@ L'élément `gmd:distributionFormat/gmd:MD_Format` devrait être utilisé pour e
 Le [guide technique INSPIRE](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#3231-data-encoding) ne dit pas explicitement que les formats de jeu de données doivent être encodés avec des éléments `gmx:Anchor`, mais les explications et l'exemple qu'il donne suggèrent qu'il s'agit d'une bonne pratique et incitent à l'emploi du vocabulaire INSPIRE [media-types/application](https://inspire.ec.europa.eu/media-types/application).
 
 > \[Au sujet de l'exemple 3.18] Data set has been declared to be available both in the INSPIRE Addresses GML Application Schema (encoded in XML) and in Esri Shapefile format. The `gmx:Anchor` is used to describe the latter, as the format is included in the code list for supported INSPIRE media types.
+
+
+# 💬 Discussions
+
+## 💬 Veiller à ce que les jeux de données soient reconnaissables comme tels
+
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#veiller-%C3%A0-ce-que-les-jeux-de-donn%C3%A9es-soient-reconnaissables-comme-tels).
+
+Les éléments `gmd:hierarchyLevel` paraissent présents sur la plupart des catalogues. Mais il y a des exceptions, notamment les fiches de métadonnées de [data.naturefrance.fr](https://data.naturefrance.fr).
+
+_NB : Le XSLT_ [_assimile_](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L1100) _pour l'heure les `"series"` à des objets `dcat:Dataset`, mais la future prise en compte de DCAT v3 conduira certainement à les représenter par des_ [_`dcat:DatasetSeries`_](https://www.w3.org/TR/vocab-dcat-3/#Class:Dataset\_Series)_. Aucune différence notable_ [_n'est faite_](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L668) _entre `"dataset"` et `"nonGeographicDataset"`._
+
+
+## 💬 Présenter des identifiants de jeux de données exploitables
+
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#pr%C3%A9senter-des-identifiants-de-jeux-de-donn%C3%A9es-exploitables).
+
+Le catalogue Géo-IDE utilise aujourd'hui des éléments `gmd:identifier/RS_Identifier`, avec séparation de l'espace de nommage dans un élément `gmd:codeSpace`.
+
+[Exemple](https://ogc.geo-ide.developpement-durable.gouv.fr/csw/all-dataset?REQUEST=GetRecordById\&SERVICE=CSW\&VERSION=2.0.2\&RESULTTYPE=results\&elementSetName=full\&TYPENAMES=gmd:MD\_Metadata\&OUTPUTSCHEMA=http://www.isotc211.org/2005/gmd\&ID=fr-120066022-jdd-7529c07c-5b3d-4fd3-850b-fb757d9e789e) :
+
+```xml
+            <gmd:identifier>
+              <gmd:RS_Identifier>
+                <gmd:code>
+                  <gco:CharacterString>7f54a3aa-fc3e-4c35-b8d2-724a426388f5</gco:CharacterString>
+                </gmd:code>
+                <gmd:codeSpace>
+                  <gco:CharacterString>http://descartes-dev.cete-mediterranee.i2</gco:CharacterString>
+                </gmd:codeSpace>
+              </gmd:RS_Identifier>
+            </gmd:identifier>
+```
+
+Dans ce cas, l'identifiant [n'est pas considéré](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L443) comme un URI, et la transformation utilise un noeud anonyme comme sujet du `dcat:Dataset`. Pour reconstituer une valeur pour la propriété `dct:identifier`, elle [concatène](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L1522) assez brutalement l'espace de nommage et l'identifiant.
+
+```turtle
+[] dcterms:identifier "http://descartes-dev.cete-mediterranee.i2/7f54a3aa-fc3e-4c35-b8d2-724a426388f5"^^xsd:anyURI ;
+```
+
+À noter que tant pour déterminer [l'URI du `dcat:Dataset`](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L443) que [pour la valeur de `dct:identifier`](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L1522), le XSLT ne reconnaît que les URI exprimés sous la forme d'un élément `gmd:code/gco:CharacterString`, excluant les URI représentées par un élément `gmd:code/gmx:Anchor`. La substitution de `gmx:Anchor` à `gco:CharacterString` est pourtant permise par le [guide technique INSPIRE](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#212-encoding-of-free-text-values) dans le cas général, et tout à fait naturelle dans le cas d'une URI. L'exemple donné par le [guide technique](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#3121-unique-resource-identifier) sur l'encodage des identifiants de ressource unique utilise d'ailleurs justement un élément `gmx:Anchor`. Les catalogues INSPIRE du périmètre MTECT ayant généralement peu recours à `gmx:Anchor`, il est probable que le problème ne se pose pas en pratique, néanmoins il paraîtrait préférable de demander la modification du XSLT sur ce point.
+
+À titre d'illustration, test de représentation d'un même identifiant :
+
+* avec un élément `gmx:Anchor` - [XML source](https://github.com/ecolabdata/ecospheres-metadata/blob/2b1a5992e6bd35d56e22e6fb4eddff1f9ae4369f/test\_iso\_dcat/geoide\_2.xml) vs. [résultat de la transformation](https://geodcat-ap.semic.eu/api/?outputSchema=extended\&src=https%3A%2F%2Fraw.githubusercontent.com%2Fecolabdata%2Fecospheres-metadata%2F2b1a5992e6bd35d56e22e6fb4eddff1f9ae4369f%2Ftest\_iso\_dcat%2Fgeoide\_2.xml\&outputFormat=text%2Fhtml) : ni URI pour le `dcat:Dataset`, ni valeur pour `dct:identifier` ;
+* avec un élément `gco:CharacterString` - [XML source](https://github.com/ecolabdata/ecospheres-metadata/blob/28e62c81d1fcf76557deb86d0352f2da07f49bba/test\_iso\_dcat/geoide\_2.xml) vs. [résultat de la transformation](https://geodcat-ap.semic.eu/api/?outputSchema=extended\&src=https%3A%2F%2Fraw.githubusercontent.com%2Fecolabdata%2Fecospheres-metadata%2F28e62c81d1fcf76557deb86d0352f2da07f49bba%2Ftest\_iso\_dcat%2Fgeoide\_2.xml\&outputFormat=text%2Fhtml) : `http://descartes-dev.cete-mediterranee.i2/90dd3756-8b73-4dbc-a99f-01503b507228` sert tant d'URI pour le `dcat:Dataset` que comme valeur pour `dct:identifier`.
+
+
+## 💬 Rendre les distributions identifiables
+
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#rendre-les-distributions-identifiables).
+
+[GeoDCAT-AP v2.0](https://semiceu.github.io/GeoDCAT-AP/releases/2.0.0/#resource-locator---on-line-resource) détaille la correspondance entre les termes de la liste de codes [`CI_OnLineFunctionCode`](https://standards.iso.org/iso/19139/Schemas/resources/codelist/gmxCodelists.xml) et les propriétés DCAT.
+
+La différentiation entre distributions des données et documentation est faite à la [ligne 1373 du XSLT](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L1373). C'est la [ligne 4147 du XSLT](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L4147C96-L4147C119) qui base la reconnaissance des services sur la présence de la chaîne `'request=getcapabilities'` dans l'URL.
+
+Les catalogues qui utiliseraient l'élément `gmd:function` comme attendu seraient, s'il y en a, des cas exceptionnels. `gmd:function` n'était pas mentionné dans le guide de saisie du CNIG et les définitions des termes sont soumises à interprétation. Par exemple, il n'est pas forcément intuitif qu'un lien de téléchargement direct relève de _download_ quand la définition de ce code est _"online instructions for transferring data from one storage device or system to another"_.
+
+La méthode de reconnaissance des services est très restrictive. Même quand l'élément `gmd:url` pointe bien sur la description du service comme le demande le guide technique INSPIRE pour les services [de visualisation](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#333-inspire-view-service-linking) et [de téléchargement](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#334-inspire-download-service-linking), encore faut-il que le protocole considéré prévoie un paramètre `request` valant alors `GetCapabilities`.
+
+Cela signifie notamment que les services de téléchargement ATOM ne seront jamais reconnus comme des services, même s'ils ont été référencés comme prévu par le [guide technique INSPIRE](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#334-inspire-download-service-linking), avec :
+
+* `gmd:url` qui pointe sur le document XML Atom listant les flux et non sur un lien de téléchargement direct (élément `atom:link` d'un flux).
+* `gmd:protocol` qui indique [ATOM Syndication Format](https://tools.ietf.org/html/rfc4287).
+* `gmd:applicationProfile` qui confirme qu'il s'agit d'un [service de téléchargement](http://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceType/download).
+
+Cf. [exemple 8.7](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#3352-examples-of-resource-locator-for-inspire-download-service) du guide pour une illustration.
+
+Je suis preneuse d'une contre-analyse, mais je ne trouve pas ce dernier point très satisfaisant. La [méthode mise en oeuvre par le XSLT](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L4268) pour calculer la propriété `dcat:endpointURL` [requise](https://semiceu.github.io/GeoDCAT-AP/releases/2.0.0/#mandatory-properties-for-data-service) pour le `dcat:DataService` consiste simplement à retirer le `'?'` et tous les paramètres qui suivent si l'URL contient `'?'`, ou à conserver l'URL telle quelle sinon. Elle paraît applicable à d'autres services que WMS et WFS. Il semblerait possible de considérer également qu'une distribution peut et doit être créée et porter une propriété `dcat:accessService` dès lors qu'un élément `gmd:protocol` est présent avec comme valeur un terme du vocabulaire INSPIRE [Protocol values](https://inspire.ec.europa.eu/metadata-codelist/ProtocolValue) et/ou qu'un élément `gmd:applicationProfile` est présent avec la valeur [`view`](https://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceType/view) ou [`download`](https://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceType/download) du vocabulaire INSPIRE [Type de service de données géographiques](https://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceType).
+
+Dans les faits, même les services WMS/WFS ne seront pas identifiés pour un bon nombre de catalogues, faute de requête `GetCapabilities` dans les URL. Ci-après quelques exemples de distributions mises à disposition par des services WMS.
+
+Extrait d'une [fiche de métadonnées de Sextant](https://sextant.ifremer.fr/geonetwork/srv/api/records/eddc7b90-5b1b-499f-83a9-411a887c5b17/formatters/xml) :
+
+```xml
+          <gmd:onLine>
+            <gmd:CI_OnlineResource>
+              <gmd:linkage>
+                <gmd:URL>https://sextant.ifremer.fr/services/wms/environnement_marin</gmd:URL>
+              </gmd:linkage>
+              <gmd:protocol>
+                <gco:CharacterString>OGC:WMS</gco:CharacterString>
+              </gmd:protocol>
+              ...
+            </gmd:CI_OnlineResource>
+          </gmd:onLine>
+```
+
+Extrait d'une [fiche de métadonnées de Géo-IDE](https://ogc.geo-ide.developpement-durable.gouv.fr/csw/all-dataset?REQUEST=GetRecordById\&SERVICE=CSW\&VERSION=2.0.2\&RESULTTYPE=results\&elementSetName=full\&TYPENAMES=gmd:MD\_Metadata\&OUTPUTSCHEMA=http://www.isotc211.org/2005/gmd\&ID=fr-120066022-jdd-7529c07c-5b3d-4fd3-850b-fb757d9e789e) :
+
+```xml
+            <gmd:onLine>
+              <gmd:CI_OnlineResource>
+                <gmd:linkage>
+                  <gmd:URL>https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/carto/geoide-catalogue/1.4/org_38058/7f54a3aa-fc3e-4c35-b8d2-724a426388f5.internet.map</gmd:URL>
+                </gmd:linkage>
+                <gmd:name>
+                  <gco:CharacterString>URL de base des services wms/wfs sur internet</gco:CharacterString>
+                </gmd:name>
+              </gmd:CI_OnlineResource>
+            </gmd:onLine>
+```
+
+Extrait d'une [fiche de métadonnées de datARA](https://catalogue.datara.gouv.fr/geonetwork/srv/api/records/5ce9da7e-c439-479a-a2a4-5f95a5501b5f/formatters/xml) :
+
+```xml
+               <gmd:onLine>
+                  <gmd:CI_OnlineResource>
+                     <gmd:linkage>
+                        <gmd:URL>https://catalogue.datara.gouv.fr/geosource/consultationWMS?IDT=54206683</gmd:URL>
+                     </gmd:linkage>
+                     <gmd:protocol>
+                        <gco:CharacterString>WWW:LINK-1.0-http--link</gco:CharacterString>
+                     </gmd:protocol>
+                     <gmd:name>
+                        <gco:CharacterString>Accès à la visualisation des données</gco:CharacterString>
+                     </gmd:name>
+                     <gmd:applicationProfile>
+                        <gco:CharacterString>MAP</gco:CharacterString>
+                     </gmd:applicationProfile>
+                  </gmd:CI_OnlineResource>
+               </gmd:onLine>
+```
+
+
+## 💬 Séparer la licence des conditions d'accès
+
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#s%C3%A9parer-la-licence-des-conditions-dacc%C3%A8s).
+
+La transformation GeoDCAT-AP est bien plus permissive que ce que prévoit le guide technique. [En ce qui la concerne](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L2827C27-L2827C47), il suffit d'un élément `gmd:otherConstraints` accompagné d'un élément `gmd:accessConstraints` pour reconnaître une condition d'accès à transformer en objet de la propriété `dct:accessRights`. Le contenu de l'élément `gmd:accessConstraints` n'est pas considéré. [En parallèle](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L2685), tous les éléments `gmd:otherConstraints` accompagnés d'un élément `gmd:useConstraints` et (pour peu d'avoir configuré la transformation pour autoriser les formes obsolètes) tous les éléments `gmd:useLimitation` sont convertis en objets de la propriété `dct:license`.
+
+L'une des implications est qu'un élément `gmd:otherConstraints` accompagné à la fois par un élément `gmd:accessConstraints` et un élément `gmd:useConstraints` sera mappé deux fois, sur `dct:accessRights` et sur `dct:license`.
+
+Le guide technique INSPIRE indique très clairement que les éléments `gmd:resourceConstraints/gmd:MD_LegalConstraints` représentant les [limitations d'accès](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#236-limitations-on-public-access) et les [conditions applicables à l’accès et à l’utilisation](https://github.com/INSPIRE-MIF/technical-guidelines/blob/main/metadata/metadata-iso19139/metadata-iso19139.adoc#237-conditions-applying-to-access-and-use) doivent inclure un élément `gmd:accessConstraints` ou `gmd:useConstraints` portant obligatoirement le terme `"otherRestrictions"`du vocabulaire ISO 19139 `MD_RestrictionCode`. La manière dont cette règle est rédigée ("_one instance_", tandis que pour les éléments `gmd:otherConstraints` il est indiqué "_at least one instance_") suggère qu'il s'agit à la fois d'un minimum et d'un maximum, mais ce n'est pas l'interprétation qu'en a fait le guide de saisie du CNIG, qui suggère d'ajouter des éléments `gmd:accessConstraints` / `gmd:useConstraints` porteurs d'autres termes pertinents du vocabulaire `MD_RestrictionCode`. Par exemple `"license"` dans le cas de données sous licence. Dans le contexte d'une conversion en DCAT, la plus-value de cette information supplémentaire est discutable, d'autant que la valeur de l'attribut `codeList` est ignorée lors de la transformation. Mais elle ne pose pas de difficulté tant qu'un même élément `gmd:resourceConstraints/gmd:MD_LegalConstraints` ne contient jamais à la fois un élément `gmd:accessConstraints` et un élément `gmd:useConstraints`, ce qui n'est pas le cas dans les exemples du guide de saisie.
+
+
+## 💬 Faciliter la reconnaissance des licences
+
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#faciliter-la-reconnaissance-des-licences).
+
+Le [guide de saisie du CNIG](https://cnig.gouv.fr/IMG/pdf/guide-de-saisie-des-elements-de-metadonnees-inspire-v2.0-1.pdf#%5B%7B%22num%22%3A168%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C68%2C645%2C0%5D) ne donne pas de consigne précise pour la représentation de la licence, mais l'exemple fourni sur ce point montre non un élément `gmx:Anchor` mais un lien inclus dans un élément `gco:CharacterString` qui indique aussi le nom de la licence.
+
+```xml
+<gco:CharacterString> Licence ODbL mai 2013 (basée sur ODbL 1.0)
+https://data.rennesmetropole.fr/pages/licence/</gco:CharacterString>
+```
+
+Si la [liste de data.gouv.fr](https://www.data.gouv.fr/api/1/datasets/licenses/) sert de référence pour les URI de licences à privilégier, il faudrait s'assurer que les URL qu'elle présente sont satisfaisantes.
+
+Pour le moment, ce sont essentiellement des URL SPDX, sauf pour la licence ouverte.
+
+Le principe d'utiliser le registre SPDX est tout à fait pertinent du point de vue de l'interopérabilité, mais les URL pourraient être simplifiées pour correspondre à de vraies URI. Par exemple, https://spdx.org/licenses/ODbL-1.0 serait préférable à https://spdx.org/licenses/ODbL-1.0.html#licenseText.
+
+Pour la licence ouverte, l'URL https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf pointe sur un document PDF. Dans le cadre du groupe de travail Métadonnées du CNIG, il avait été évoqué de privilégier https://www.etalab.gouv.fr/licence-ouverte-open-licence.
+
+Il faudra par ailleurs considérer le cas des fiches de métadonnées contenant des licences exprimées sous forme textuelle qu'il n'aura pas été possible d'assimiler à une licence connue. Par exemple ([source](https://catalogue.datara.gouv.fr/geonetwork/srv/api/records/575fe969-d018-45c2-8d9d-1713c421093d/formatters/xml)) :
+
+```xml
+         <gmd:resourceConstraints>
+            <gmd:MD_LegalConstraints>
+               <gmd:useLimitation>
+                  <gco:CharacterString>Utilisation libre sous réserve de mentionner la source (a minima le nom du producteur) et la date de sa dernière mise à jour</gco:CharacterString>
+               </gmd:useLimitation>
+               <gmd:useConstraints>
+                  <gmd:MD_RestrictionCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode"
+                                          codeListValue="otherRestrictions"/>
+               </gmd:useConstraints>
+            </gmd:MD_LegalConstraints>
+         </gmd:resourceConstraints>
+```
+
+Une telle mention constitue juridiquement une licence, mais celle-ci ne fait clairement pas partie des licences utilisables par les administrations française.
+
+
+## 💬 Faciliter la reconnaissance des formats
+
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#faciliter-la-reconnaissance-des-formats).
+
+Le [guide de saisie du CNIG](https://cnig.gouv.fr/IMG/pdf/guide-de-saisie-des-elements-de-metadonnees-inspire-v2.0-1.pdf#%5B%7B%22num%22%3A61%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C68%2C613%2C0%5D) ne rappelle pas la possibilité d'utiliser des éléments `gmx:Anchor`. L'exemple qu'il donne montre un élément `gco:CharacterString`.
+
+Le [XSLT GeoDCAT-AP](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L3327) représente autant que possible les formats des distributions sous forme d'URI, sinon il utilise `dct:format / rdfs:label`. Il [cherche à reconnaître](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L3400) les formats exprimés sous forme de chaînes de caractères, mais cette méthode ne fonctionne pas toujours. Par exemple, les éléments `<gco:CharacterString>ESRI Shapefile (SHP)</gco:CharacterString>` de Géo-IDE sont retranscrits sous forme d'étiquette et non d'URI. Exemple : [XML source](https://github.com/ecolabdata/ecospheres-metadata/blob/28e62c81d1fcf76557deb86d0352f2da07f49bba/test\_iso\_dcat/geoide\_2.xml) (modifié pour que les distributions soient reconnues comme telles) vs. [résultat de la transformation](https://geodcat-ap.semic.eu/api/?outputSchema=extended\&src=https%3A%2F%2Fraw.githubusercontent.com%2Fecolabdata%2Fecospheres-metadata%2F28e62c81d1fcf76557deb86d0352f2da07f49bba%2Ftest\_iso\_dcat%2Fgeoide\_2.xml\&outputFormat=text%2Fhtml).
+
+L'objectif est d'augmenter les chances que data.gouv.fr reconnaisse et affiche correctement les formats de données, en normalisant au maximum leur représentation. Les URI utilisées sont susceptibles d'appartenir à trois vocabulaires, que data.gouv.fr devrait maîtriser :
+
+* Le vocabulaire des [types de média de l'IANA](https://www.iana.org/assignments/media-types/media-types.xml).
+* Le vocabulaire INSPIRE [media-types/application](https://inspire.ec.europa.eu/media-types/application).
+* Le vocabulaire européen des [types de fichiers](https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/file-type), notamment utilisé par la transformation pour retranscrire les formats initialement exprimés sous forme de chaînes de caractères qui n'ont pu être identifiés.
+
+[GeoDCAT-AP v2.0](https://semiceu.github.io/GeoDCAT-AP/releases/2.0.0/#properties-for-distribution), de même que [DCAT v2](https://www.w3.org/TR/vocab-dcat-2/#Class:Distribution) et [DCAT v3](https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution), prévoit des propriétés `dcat:packageFormat` et `dcat:compressFormat` distinctes de `dct:format` (ou `dcat:mediaType` pour les URI IANA) pour représenter les formats de fichiers qui servent à regrouper ou compresser les fichiers de données. La transformation ne les considère cependant pas. Pour elle, `gmd:distributionFormat/gmd:MD_Format` équivaut toujours à `dct:format`, même pour des formats tels que ZIP et tar.
+
+Le guide technique INSPIRE ne dit pas explicitement que `gmd:distributionFormat/gmd:MD_Format` ne peut pas indiquer un format d'archive. Par contre, mentionner uniquement un format d'archive ne paraît pas suffisant pour répondre aux exigences exprimées. Or cela arrive en pratique - exemple d'une [fiche de métadonnées de datARA](https://catalogue.datara.gouv.fr/geonetwork/srv/api/records/564cb745-721c-48f6-96a9-7b01f01f57df/formatters/xml).
+
+```xml
+         <gmd:distributionFormat>
+            <gmd:MD_Format>
+               <gmd:name>
+                  <gco:CharacterString>ZIP</gco:CharacterString>
+               </gmd:name>
+               <gmd:version gco:nilReason="unknown">
+                  <gco:CharacterString/>
+               </gmd:version>
+            </gmd:MD_Format>
+         </gmd:distributionFormat>
+```
