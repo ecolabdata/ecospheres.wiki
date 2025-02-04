@@ -14,6 +14,8 @@ Les préconisations sont minimalistes, c'est-à-dire qu'elles ne reprennent pas 
 
 ## Veiller à ce que les jeux de données soient reconnaissables comme tels
 
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-veiller-%C3%A0-ce-que-les-jeux-de-donn%C3%A9es-soient-reconnaissables-comme-tels).
+
 ### Préconisations
 
 La fiche de métadonnées doit contenir un élément `gmd:hierarchyLevel/gmd:MD_ScopeCode` avec un attribut `codeListValue` valant `"dataset"`, `"series"` ou `"nonGeographicDataset"`.
@@ -42,6 +44,8 @@ Cette obligation est reprise dans le [guide de saisie du CNIG](https://cnig.gouv
 
 
 ## Présenter des identifiants de jeux de données exploitables
+
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-pr%C3%A9senter-des-identifiants-de-jeux-de-donn%C3%A9es-exploitables).
 
 ### Préconisations
 
@@ -131,6 +135,8 @@ L'encodage de la valeur de `gmd:code` avec un élément `gco:CharacterString` et
 
 ## Rendre les distributions identifiables
 
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-rendre-les-distributions-identifiables).
+
 ### Préconisations
 
 Pour qu'une distribution ISO soit traitée comme une distribution DCAT (propriété `dcat:distribution`) et non comme un document (propriété `dcat:landingPage` ou `foaf:page`) lors de la transformation, il faut :
@@ -219,6 +225,8 @@ L'usage de `gmd:function` est néanmoins recommandé par le [guide technique INS
 
 
 ## Séparer la licence des conditions d'accès
+
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-s%C3%A9parer-la-licence-des-conditions-dacc%C3%A8s).
 
 ### Préconisations
 
@@ -325,6 +333,8 @@ Le [guide de saisie du CNIG](https://cnig.gouv.fr/IMG/pdf/guide-de-saisie-des-el
 
 ## Faciliter la reconnaissance des licences
 
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-faciliter-la-reconnaissance-des-licences).
+
 ### Préconisations
 
 Représenter les licences avec un élément `gmx:Anchor` dont l'attribut `xlink:href` prend pour valeur l'une des URL de licences mentionnées dans la [liste officielle](https://www.data.gouv.fr/fr/pages/legal/licences/) des licences utilisables par les administrations françaises.
@@ -349,6 +359,8 @@ Pour autant, il [permet](https://github.com/INSPIRE-MIF/technical-guidelines/blo
 
 
 ## Faciliter la reconnaissance des formats
+
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-faciliter-la-reconnaissance-des-formats).
 
 ### Préconisations
 
