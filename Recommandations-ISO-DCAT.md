@@ -14,7 +14,8 @@ Les préconisations sont minimalistes, c'est-à-dire qu'elles ne reprennent pas 
 
 ## Veiller à ce que les jeux de données soient reconnaissables comme tels
 
-:arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-veiller-%C3%A0-ce-que-les-jeux-de-donn%C3%A9es-soient-reconnaissables-comme-tels).
+:arrow_right: [XSLT](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/metadata-fill-record-type.xsl) ([doc](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/metadata-fill-record-type.md)). \
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-veiller-%C3%A0-ce-que-les-jeux-de-donn%C3%A9es-soient-reconnaissables-comme-tels).
 
 ### Préconisations
 
@@ -45,7 +46,7 @@ Cette obligation est reprise dans le [guide de saisie du CNIG](https://cnig.gouv
 
 ## Présenter des identifiants de jeux de données exploitables
 
-:arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-pr%C3%A9senter-des-identifiants-de-jeux-de-donn%C3%A9es-exploitables).
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-pr%C3%A9senter-des-identifiants-de-jeux-de-donn%C3%A9es-exploitables).
 
 ### Préconisations
 
@@ -135,6 +136,7 @@ L'encodage de la valeur de `gmd:code` avec un élément `gco:CharacterString` et
 
 ## Rendre les distributions identifiables
 
+:arrow_right: [XSLT](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/distributions-add-function.xsl) ([doc](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/distributions-add-function.md)). \
 :arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-rendre-les-distributions-identifiables).
 
 ### Préconisations
@@ -226,6 +228,7 @@ L'usage de `gmd:function` est néanmoins recommandé par le [guide technique INS
 
 ## Séparer la licence des conditions d'accès
 
+:arrow_right: [XSLT](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/constraints-split-use-access.xsl) ([doc](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/constraints-split-use-access.md)). \
 :arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-s%C3%A9parer-la-licence-des-conditions-dacc%C3%A8s).
 
 ### Préconisations
@@ -333,6 +336,7 @@ Le [guide de saisie du CNIG](https://cnig.gouv.fr/IMG/pdf/guide-de-saisie-des-el
 
 ## Faciliter la reconnaissance des licences
 
+:arrow_right: [XSLT](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/constraints-convert-to-anchor.xsl) ([doc](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/constraints-convert-to-anchor.md)). \
 :arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-faciliter-la-reconnaissance-des-licences).
 
 ### Préconisations
