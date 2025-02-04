@@ -137,7 +137,7 @@ L'encodage de la valeur de `gmd:code` avec un élément `gco:CharacterString` et
 ## Rendre les distributions identifiables
 
 :arrow_right: [XSLT](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/distributions-add-function.xsl) ([doc](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/distributions-add-function.md)). \
-:arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-rendre-les-distributions-identifiables).
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-rendre-les-distributions-identifiables).
 
 ### Préconisations
 
@@ -229,7 +229,7 @@ L'usage de `gmd:function` est néanmoins recommandé par le [guide technique INS
 ## Séparer la licence des conditions d'accès
 
 :arrow_right: [XSLT](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/constraints-split-use-access.xsl) ([doc](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/constraints-split-use-access.md)). \
-:arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-s%C3%A9parer-la-licence-des-conditions-dacc%C3%A8s).
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-s%C3%A9parer-la-licence-des-conditions-dacc%C3%A8s).
 
 ### Préconisations
 
@@ -337,7 +337,7 @@ Le [guide de saisie du CNIG](https://cnig.gouv.fr/IMG/pdf/guide-de-saisie-des-el
 ## Faciliter la reconnaissance des licences
 
 :arrow_right: [XSLT](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/constraints-convert-to-anchor.xsl) ([doc](https://github.com/ecolabdata/ecospheres-xslt/blob/main/xslts/constraints-convert-to-anchor.md)). \
-:arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-faciliter-la-reconnaissance-des-licences).
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-faciliter-la-reconnaissance-des-licences).
 
 ### Préconisations
 
@@ -364,7 +364,7 @@ Pour autant, il [permet](https://github.com/INSPIRE-MIF/technical-guidelines/blo
 
 ## Faciliter la reconnaissance des formats
 
-:arrow_right: [Discussion associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-faciliter-la-reconnaissance-des-formats).
+:arrow_right: [Discussion](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#-faciliter-la-reconnaissance-des-formats).
 
 ### Préconisations
 
@@ -405,7 +405,7 @@ Le [guide technique INSPIRE](https://github.com/INSPIRE-MIF/technical-guidelines
 
 ## 💬 Veiller à ce que les jeux de données soient reconnaissables comme tels
 
-:arrow_right: [Recommandation associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#veiller-%C3%A0-ce-que-les-jeux-de-donn%C3%A9es-soient-reconnaissables-comme-tels).
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#veiller-%C3%A0-ce-que-les-jeux-de-donn%C3%A9es-soient-reconnaissables-comme-tels).
 
 Les éléments `gmd:hierarchyLevel` paraissent présents sur la plupart des catalogues. Mais il y a des exceptions, notamment les fiches de métadonnées de [data.naturefrance.fr](https://data.naturefrance.fr).
 
@@ -414,7 +414,7 @@ _NB : Le XSLT_ [_assimile_](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob
 
 ## 💬 Présenter des identifiants de jeux de données exploitables
 
-:arrow_right: [Recommandation associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#pr%C3%A9senter-des-identifiants-de-jeux-de-donn%C3%A9es-exploitables).
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#pr%C3%A9senter-des-identifiants-de-jeux-de-donn%C3%A9es-exploitables).
 
 Le catalogue Géo-IDE utilise aujourd'hui des éléments `gmd:identifier/RS_Identifier`, avec séparation de l'espace de nommage dans un élément `gmd:codeSpace`.
 
@@ -449,7 +449,7 @@ Dans ce cas, l'identifiant [n'est pas considéré](https://github.com/SEMICeu/is
 
 ## 💬 Rendre les distributions identifiables
 
-:arrow_right: [Recommandation associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#rendre-les-distributions-identifiables).
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#rendre-les-distributions-identifiables).
 
 [GeoDCAT-AP v2.0](https://semiceu.github.io/GeoDCAT-AP/releases/2.0.0/#resource-locator---on-line-resource) détaille la correspondance entre les termes de la liste de codes [`CI_OnLineFunctionCode`](https://standards.iso.org/iso/19139/Schemas/resources/codelist/gmxCodelists.xml) et les propriétés DCAT.
 
@@ -526,7 +526,7 @@ Extrait d'une [fiche de métadonnées de datARA](https://catalogue.datara.gouv.f
 
 ## 💬 Séparer la licence des conditions d'accès
 
-:arrow_right: [Recommandation associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#s%C3%A9parer-la-licence-des-conditions-dacc%C3%A8s).
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#s%C3%A9parer-la-licence-des-conditions-dacc%C3%A8s).
 
 La transformation GeoDCAT-AP est bien plus permissive que ce que prévoit le guide technique. [En ce qui la concerne](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L2827C27-L2827C47), il suffit d'un élément `gmd:otherConstraints` accompagné d'un élément `gmd:accessConstraints` pour reconnaître une condition d'accès à transformer en objet de la propriété `dct:accessRights`. Le contenu de l'élément `gmd:accessConstraints` n'est pas considéré. [En parallèle](https://github.com/SEMICeu/iso-19139-to-dcat-ap/blob/34b64006053087e7b2674604312419d09a7af826/iso-19139-to-dcat-ap.xsl#L2685), tous les éléments `gmd:otherConstraints` accompagnés d'un élément `gmd:useConstraints` et (pour peu d'avoir configuré la transformation pour autoriser les formes obsolètes) tous les éléments `gmd:useLimitation` sont convertis en objets de la propriété `dct:license`.
 
@@ -537,7 +537,7 @@ Le guide technique INSPIRE indique très clairement que les éléments `gmd:reso
 
 ## 💬 Faciliter la reconnaissance des licences
 
-:arrow_right: [Recommandation associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#faciliter-la-reconnaissance-des-licences).
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#faciliter-la-reconnaissance-des-licences).
 
 Le [guide de saisie du CNIG](https://cnig.gouv.fr/IMG/pdf/guide-de-saisie-des-elements-de-metadonnees-inspire-v2.0-1.pdf#%5B%7B%22num%22%3A168%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C68%2C645%2C0%5D) ne donne pas de consigne précise pour la représentation de la licence, mais l'exemple fourni sur ce point montre non un élément `gmx:Anchor` mais un lien inclus dans un élément `gco:CharacterString` qui indique aussi le nom de la licence.
 
@@ -575,7 +575,7 @@ Une telle mention constitue juridiquement une licence, mais celle-ci ne fait cla
 
 ## 💬 Faciliter la reconnaissance des formats
 
-:arrow_right: [Recommandation associée](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#faciliter-la-reconnaissance-des-formats).
+:arrow_right: [Recommandation](https://github.com/ecolabdata/ecospheres/wiki/Recommandations-ISO-DCAT#faciliter-la-reconnaissance-des-formats).
 
 Le [guide de saisie du CNIG](https://cnig.gouv.fr/IMG/pdf/guide-de-saisie-des-elements-de-metadonnees-inspire-v2.0-1.pdf#%5B%7B%22num%22%3A61%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C68%2C613%2C0%5D) ne rappelle pas la possibilité d'utiliser des éléments `gmx:Anchor`. L'exemple qu'il donne montre un élément `gco:CharacterString`.
 
